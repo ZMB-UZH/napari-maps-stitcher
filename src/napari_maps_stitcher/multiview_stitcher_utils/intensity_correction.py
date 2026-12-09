@@ -51,7 +51,7 @@ DEFAULT_N_QUANTILES = 64
 DEFAULT_TRIM = (0.05, 0.95)
 
 #: Default drift correlation length, in tiles.
-DEFAULT_DRIFT_LENGTH = 15.0
+DEFAULT_DRIFT_LENGTH = 4.0
 
 #: Number of overlapping pairs resampled per ``dask.compute`` call.
 DEFAULT_BATCH_SIZE = 32
