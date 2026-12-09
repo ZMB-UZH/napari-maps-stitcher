@@ -548,10 +548,14 @@ def _iter_overlap_crops(sims, edges, transform_key, batch_size):
         batch = edges[start : start + batch_size]
         lazy = []
         for index_i, index_j in batch:
-            overlap_bboxes = registration.get_overlap_bboxes(
+            overlap_bboxes_dict = registration._get_overlap_bboxes(
                 sims[index_i],
                 sims[index_j],
                 input_transform_key=transform_key,
+            )
+            overlap_bboxes = (
+                overlap_bboxes_dict["lowers"],
+                overlap_bboxes_dict["uppers"],
             )
             crop_i, crop_j = registration.sims_to_intrinsic_coord_system(
                 sims[index_i],
