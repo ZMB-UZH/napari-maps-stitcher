@@ -291,7 +291,7 @@ class StitchingWidget(QWidget):
 
         # Intensity correction option (multiview-stitcher only)
         intensity_layout = QHBoxLayout()
-        self.intensity_label = QLabel("Correct tile intensities:")
+        self.intensity_label = QLabel("Correct tile intensities (beta):")
         self.intensity_label.setToolTip(
             "Even out brightness differences between tiles before fusion.\n"
             "'None': no correction.\n"
@@ -303,7 +303,7 @@ class StitchingWidget(QWidget):
         self.intensity_combo.addItem("Brightness", "offset")
         self.intensity_combo.addItem("Brightness + contrast", "affine")
         self.intensity_combo.setCurrentIndex(
-            self.intensity_combo.findData("offset")
+            self.intensity_combo.findData("none")
         )
         self.intensity_combo.setToolTip(
             "Even out brightness differences between tiles before fusion.\n"
