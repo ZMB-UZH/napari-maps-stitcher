@@ -55,8 +55,8 @@ def test_stitching_widget_algorithm_toggles_options(qtbot):
     assert not widget.resolution_combo.isVisibleTo(widget.advanced_widget)
 
 
-def test_intensity_dropdown_defaults_to_offset(qtbot):
-    """Brightness matching is preselected; all three modes are offered."""
+def test_intensity_dropdown_defaults_to_none(qtbot):
+    """Intensity matching is disabled by default; all three modes are offered."""
     widget = StitchingWidget(MagicMock())
     qtbot.addWidget(widget)
 
@@ -65,7 +65,7 @@ def test_intensity_dropdown_defaults_to_offset(qtbot):
         for i in range(widget.intensity_combo.count())
     ]
     assert modes == ["none", "offset", "affine"]
-    assert widget.intensity_combo.currentData() == "offset"
+    assert widget.intensity_combo.currentData() == "none"
 
 
 def test_intensity_dropdown_hidden_for_sofima(qtbot):
